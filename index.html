@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sketch Tic Tac Toe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="landingPage" class="page">
+        <h1 class="title">Tic Tac Toe</h1>
+        <button id="singlePlayerBtn" class="btn">Singleplayer</button>
+        <button id="multiPlayerBtn" class="btn">Multiplayer</button>
+    </div>
+
+    <div id="gameContainer" class="page hidden">
+        <button id="homeBtn" class="home">← Home</button>
+        <h2 id="status">Player X's Turn</h2>
+
+        <div id="board" class="board">
+            <svg class="board-grid" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                <!-- Vertical Lines -->
+                <path d="M100 10 V290" class="grid-line v1" />
+                <path d="M200 10 V290" class="grid-line v2" />
+                <!-- Horizontal Lines -->
+                <path d="M10 100 H290" class="grid-line h1" />
+                <path d="M10 200 H290" class="grid-line h2" />
+            </svg>
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <button id="restartBtn" class="btn">Restart</button>
+    </div>
+
+    <div id="particles"></div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

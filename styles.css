@@ -1,0 +1,399 @@
+:root {
+    --primary: #ffffff;
+    --bg-color: #000000;
+    --text-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Patrick Hand', cursive;
+    /* Handwriting font */
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.page.hidden {
+    display: none;
+}
+
+/* Landing Page - Sketch Style */
+#landingPage {
+    padding: 40px;
+}
+
+.title {
+    font-size: 48px;
+    font-weight: 400;
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+    text-align: center;
+    /* Sketchy text effect */
+    text-shadow: 2px 2px 0px #333;
+}
+
+/* Sketch Buttons */
+.btn {
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px 0;
+    font-size: 24px;
+    cursor: pointer;
+    background: transparent;
+    color: #ffffff;
+    font-family: 'Patrick Hand', cursive;
+    border: 2px solid #ffffff;
+    /* Wobbly borders for sketch effect */
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.02) rotate(-1deg);
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Game Container */
+#gameContainer {
+    align-items: center;
+}
+
+.home {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: transparent;
+    color: #ffffff;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    font-family: 'Patrick Hand', cursive;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    /* Wavy underline for sketch feel */
+    text-underline-offset: 4px;
+}
+
+.home:hover {
+    color: #ccc;
+}
+
+#status {
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+/* Board - Sketch Grid */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 0;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* SVG Grid Styling */
+.board-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.grid-line {
+    stroke: #ffffff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    /* Wobbly SVG line effect using filter if possible, or just CSS transform */
+    filter: url('#wobbly');
+    /* If we had SVG filter, but simple CSS is safer */
+}
+
+/* Drawing Animation Classes */
+.draw-grid .grid-line {
+    animation: drawLine 0.6s ease-out forwards;
+}
+
+.draw-grid .v1 {
+    animation-delay: 0s;
+}
+
+.draw-grid .v2 {
+    animation-delay: 0.1s;
+}
+
+.draw-grid .h1 {
+    animation-delay: 0.2s;
+}
+
+.draw-grid .h2 {
+    animation-delay: 0.3s;
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    border: none;
+    /* Removed CSS borders */
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* O MARKER - Sketchy White Circle */
+.cell.o::before {
+    content: '';
+    width: 50px;
+    height: 50px;
+    border: 3px solid #ffffff;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    display: block;
+    animation: draw 0.4s ease-out;
+}
+
+/* X MARKER - Sketchy White Cross */
+.cell.x::before,
+.cell.x::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 2px;
+}
+
+.cell.x::before {
+    transform: rotate(45deg);
+    animation: drawX1 0.3s ease-out;
+}
+
+.cell.x::after {
+    transform: rotate(-45deg);
+    animation: drawX2 0.3s ease-out 0.15s backwards;
+}
+
+@keyframes draw {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-10deg);
+        stroke-dasharray: 200;
+        stroke-dashoffset: 200;
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes drawX1 {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 60px;
+        opacity: 1;
+    }
+}
+
+@keyframes drawX2 {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 60px;
+        opacity: 1;
+    }
+}
+
+/* Game State Animations */
+.shake {
+    animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+.pop {
+    animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+.slump {
+    animation: slump 0.8s ease-out forwards;
+    opacity: 0.5;
+}
+
+@keyframes slump {
+    to {
+        transform: translateY(10px) rotate(5deg);
+        opacity: 0.3;
+    }
+}
+
+/* Particles */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.particle.star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    background: white;
+}
+
+/* Win Line (Strike Through) */
+.strike-line {
+    position: absolute;
+    background: white;
+    height: 4px;
+    transform-origin: left center;
+    z-index: 5;
+    border-radius: 2px;
+    animation: drawStrike 0.4s ease-out forwards;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes drawStrike {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+
+    /* Width handled by JS for length */
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #landingPage {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 40px;
+    }
+
+    .board {
+        grid-template-columns: repeat(3, 80px);
+        grid-template-rows: repeat(3, 80px);
+    }
+
+    .cell {
+        width: 80px;
+        height: 80px;
+    }
+
+    .cell.x::before,
+    .cell.x::after {
+        width: 50px;
+    }
+
+    .cell.o::before {
+        width: 40px;
+        height: 40px;
+    }
+}
